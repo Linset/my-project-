@@ -1,0 +1,168 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.header nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icons a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.icon {
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Button Styles */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-red {
+    background-color: #f33;
+    color: white;
+}
+
+.btn-white {
+    background-color: white;
+    color: #f33;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 100px 5%;
+    background-color: #f5f5f5;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content p {
+    font-size: 18px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    margin: 10px 0;
+}
+
+.large-text {
+    font-size: 100px !important;
+    opacity: 0.1; /* နောက်ခံက စာလုံးကြီးများ */
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+}
+
+.hero-description {
+    flex: 0 0 200px;
+    text-align: right;
+}
+
+/* Category Grid Section */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* ၄ တိုင် ခွဲမယ် */
+    gap: 20px;
+    padding: 5% 5%;
+}
+
+.category-card {
+    border-radius: 15px;
+    padding: 30px;
+    position: relative; /* ပုံကို Absolute ပေးဖို့ */
+    overflow: hidden; /* ပုံထွက်မသွားအောင် */
+}
+
+.card-text {
+    position: relative;
+    z-index: 2; /* စာကို ပုံအပေါ်ရောက်အောင် */
+}
+
+.card-black { background-color: #333; color: white; }
+.card-yellow { background-color: #ffcc00; color: white; }
+.card-red { background-color: #f33; color: white; }
+.card-blue {background-color: #157ed2;color: white;
+}
+.category-card h2 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.category-card img {
+    position: absolute; /* ကတ်ပြားထဲမှာ စိတ်ကြိုက်နေရာချဖို့ */
+    bottom: -10px;
+    right: -10px;
+    max-width: 70%;
+}
+/* ၁။ ပုံကို ကြီးစေချင်တဲ့အခါ (Smooth ဖြစ်အောင် Transition ထည့်ရမယ်) */
+.card-img {
+    transition: transform 0.4s ease; /* ၀.၄ စက္ကန့်အတွင်း ဖြည်းဖြည်းချင်း ကြီးလာမယ် */
+}
+
+/* ၂။ Card ပေါ် Mouse တင်လိုက်ရင် ပုံကို ၁.၁ ဆ (၁၀%) ကြီးစေမယ် */
+.category-card:hover .card-img {
+    transform: scale(1.1) rotate(-5deg); /* နည်းနည်းစောင်းပြီး ကြီးလာရင် ပိုလှတယ် */
+}
+
+/* ၃။ စာသားကိုပါ နည်းနည်း ကြွလာစေချင်ရင် */
+.category-card:hover .card-text {
+    transform: translateY(-5px); /* အပေါ်ကို ၅ ပစ်ဆယ် ကြွတက်သွားမယ် */
+    transition: 0.3s;
+}
+
+/* ၄။ Card တစ်ခုလုံးကို အရိပ် (Shadow) လေး ထည့်ပေးရင် ပိုပေါ်လွင်တယ် */
+.category-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
